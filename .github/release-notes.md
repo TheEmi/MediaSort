@@ -15,7 +15,7 @@ MediaSort finds every photo and video in the folders you pick, shows you how the
 
 - **Python 3.9+ with Pillow.** Linux: `sudo apt install python3-pil` (Debian/Ubuntu) or `sudo pacman -S python-pillow` (Arch). Windows: install Python from python.org with "Add to PATH" ticked, then `py -m pip install pillow`.
 - **ffmpeg** (recommended) for video dates and thumbnails.
-- Linux: `webkit2gtk-4.1` (most desktops have it) and glibc 2.35+ (Ubuntu 22.04 / Debian 12 or newer).
+- Linux: `webkit2gtk-4.1` and `libayatana-appindicator3` (Debian/Ubuntu: `sudo apt install libwebkit2gtk-4.1-0 libayatana-appindicator3-1`), glibc 2.35+ (Ubuntu 22.04 / Debian 12 or newer).
 - Optional **AI topic sorting**: press *Install AI libraries* in the app (about 650 MB, more if PyTorch isn't installed yet).
 
 ## Features

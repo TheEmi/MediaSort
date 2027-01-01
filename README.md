@@ -23,7 +23,9 @@ You also need:
   - Windows: install Python from [python.org](https://www.python.org/downloads/) with
     "Add python.exe to PATH" ticked, then `py -m pip install pillow`
 - **ffmpeg** (recommended), for video dates and video thumbnails
-- Linux only: `webkit2gtk-4.1` (most desktops have it) and glibc 2.35+ (Ubuntu 22.04 / Debian 12 or newer)
+- Linux only: `webkit2gtk-4.1` and `libayatana-appindicator3` (most desktops have both;
+  Debian/Ubuntu: `sudo apt install libwebkit2gtk-4.1-0 libayatana-appindicator3-1`), and glibc 2.35+
+  (Ubuntu 22.04 / Debian 12 or newer)
 
 ## How it works
 
