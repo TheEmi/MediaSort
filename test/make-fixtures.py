@@ -53,7 +53,9 @@ for d in dirs[:4]:
                        fill=tuple(random.randint(0, 255) for _ in range(3)))
         ex = Image.Exif()
         if i % 5:
-            ex.get_ifd(0x8769)[36867] = f"{y}:{m:02d}:{random.randint(1, 28):02d} 12:00:00"
+            when = f"{y}:{m:02d}:{random.randint(1, 28):02d} 12:00:00"
+            ex.get_ifd(0x8769)[36867] = when  # DateTimeOriginal (older Pillow drops it when saving)
+            ex[306] = when                    # DateTime, which every Pillow version writes
         im.save(f"{S}/{d}/IMG_{n:04d}.jpg", quality=92, exif=ex)
 shutil.copy(f"{S}/old laptop/DCIM/100CANON/IMG_0002.jpg", f"{S}/Downloads/IMG_0002 (1).jpg")
 shutil.copy(f"{S}/old laptop/DCIM/100CANON/IMG_0003.jpg", f"{S}/Desktop/new folder (3)/copy of IMG_0003.jpg")
