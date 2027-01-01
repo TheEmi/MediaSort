@@ -75,6 +75,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: parts
+          pattern: '{linux,windows}-*'   # the builds, not the test screenshots
 
       - name: Merge the update manifests
         run: |
