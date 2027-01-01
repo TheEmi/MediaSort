@@ -1,0 +1,13 @@
+{
+  "$schema": "https://tinyjs.app/schema/tinyjs.schema.json",
+  "name": "mediasort",
+  "title": "MediaSort",
+  "size": "1280x820",
+  "id": "app.mediasort.desktop",
+  "version": "0.1.0",
+  "minTinyjsVersion": "0.87.1",
+  "readAccess": "/",
+  "update": {
+    "url": "https://github.com/TheEmi/MediaSort/releases/latest/download/manifest.json"
+  }
+}

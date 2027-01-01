@@ -1,0 +1,92 @@
+name: release
+
+# Push a tag that matches "version" in tinyjs.json (v0.1.0 for 0.1.0): the tests
+# run, then Linux and Windows builds are made and published as a GitHub release.
+# "Run workflow" builds without making a release (files are attached to the run).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  build:
+    needs: test
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - { name: linux-x64, runner: ubuntu-24.04 }
+          - { name: windows-x64, runner: windows-latest, flags: --installer }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches tinyjs.json
+        if: github.ref_type == 'tag' && runner.os == 'Linux'
+        run: |
+          version=$(jq -r .version tinyjs.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME but tinyjs.json says $version"
+            exit 1
+          fi
+
+      - name: Install tinyjs (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-0
+          curl -fsSL https://tinyjs.app/install | sh
+          echo "$HOME/.tinyjs" >> "$GITHUB_PATH"
+
+      - name: Install tinyjs (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://tinyjs.app/install.ps1 | iex
+          "$env:LOCALAPPDATA\tinyjs" >> $env:GITHUB_PATH
+
+      - name: Build
+        run: tinyjs publish ${{ matrix.flags }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: dist/publish/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: parts
+
+      - name: Merge the update manifests
+        run: |
+          mkdir files
+          find parts -type f ! -name manifest.json -exec mv {} files/ \;
+          find parts -name manifest.json -exec cat {} + |
+            jq -s 'reduce .[] as $part ({}; . * $part) | del(.signed)' > files/manifest.json
+          ls -la files
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" files/* --verify-tag \
+            --title "MediaSort $GITHUB_REF_NAME" --notes-file .github/release-notes.md

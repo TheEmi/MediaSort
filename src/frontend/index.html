@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MediaSort</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>MediaSort</h1>
+    <span class="pill" id="state" hidden></span>
+    <div class="stats" id="stats"></div>
+    <div class="actions" id="head-actions"></div>
+  </header>
+
+  <!-- 1. Setup -->
+  <main id="screen-setup" class="screen setup" hidden>
+    <div class="setup-card">
+      <h2>Sort your photos and videos</h2>
+      <p class="lead">MediaSort searches the folders you pick for every photo and video, shows you how they'd be
+        organized, and only moves anything when you say so.</p>
+
+      <section>
+        <h3>1 · Folders to search</h3>
+        <ul class="folders" id="folders"></ul>
+        <div class="row">
+          <button id="add-folder">Add folder…</button>
+          <button id="add-home" class="ghost">Add my whole home folder</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>2 · Put the sorted library in</h3>
+        <div class="row">
+          <code class="path" id="dest"></code>
+          <button id="pick-dest">Choose…</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>3 · How to sort</h3>
+        <div class="opts layouts" id="layout-opts"></div>
+        <div class="opts">
+          <label class="radio"><input type="radio" name="dups" value="move" checked>
+            <span><b>Gather duplicates</b><small>Exact copies go to a _duplicates folder you can delete</small></span></label>
+          <label class="radio"><input type="radio" name="dups" value="leave">
+            <span><b>Leave duplicates alone</b><small>Exact copies stay where they are</small></span></label>
+        </div>
+        <details>
+          <summary>More settings</summary>
+          <div class="more-opts">
+            <label class="check"><input type="checkbox" id="opt-hidden"> Also search hidden folders (names starting with a dot)</label>
+            <label class="check">Ignore images smaller than <input type="number" id="opt-kb" min="0" value="20"> KB
+              or <input type="number" id="opt-px" min="0" value="256"> pixels wide (icons, thumbnails)</label>
+            <div class="ai-box">
+              <label class="check"><input type="checkbox" id="opt-topics"> Also sort into topics with a local AI model
+                (People, Pets, Nature…)</label>
+              <div class="row ai-row">
+                <span class="hint" id="topics-hint">Checking…</span>
+                <button id="ai-install" hidden>Install AI libraries</button>
+                <button id="ai-remove" class="ghost" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <div class="go-row">
+        <span class="hint">Scanning only reads your files. Nothing moves until you press <b>Move files</b>.</span>
+        <button class="primary big" id="start-scan">Scan</button>
+      </div>
+      <div class="error" id="setup-error"></div>
+    </div>
+  </main>
+
+  <!-- 2. Preview -->
+  <main id="screen-preview" class="screen preview" hidden>
+    <nav class="tree-panel">
+      <div class="panel-head">New library</div>
+      <div class="tree" id="tree-new"></div>
+    </nav>
+    <section class="content" id="content"></section>
+    <aside class="tree-panel right" id="orig-panel" hidden>
+      <div class="panel-head">Original folders <span class="hint">· click a photo to find it here</span></div>
+      <div class="tree" id="tree-orig"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- Progress for scan / move / undo -->
+<div class="overlay" id="job" hidden>
+  <div class="job-card">
+    <h2 id="job-title">Scanning…</h2>
+    <div class="job-phase" id="job-phase"></div>
+    <div class="bar"><div class="fill" id="job-fill"></div></div>
+    <div class="job-count" id="job-count"></div>
+    <div class="job-detail" id="job-detail"></div>
+    <div class="row end"><button id="job-cancel">Cancel</button></div>
+  </div>
+</div>
+
+<!-- Photo viewer -->
+<div class="lb" id="lb" hidden>
+  <div class="stage" id="stage"></div>
+  <aside id="info"></aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

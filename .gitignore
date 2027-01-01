@@ -1,0 +1,12 @@
+# build output and tinyjs working files
+.build/
+dist/
+# copied tinyjs agent docs (regenerate with: tinyjs update-project)
+.claude/
+.agents/
+# Python / scan leftovers
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+mediasort-preview.csv
